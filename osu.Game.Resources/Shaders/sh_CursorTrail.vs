@@ -9,6 +9,7 @@ layout(location = 1) out vec4 v_Colour;
 layout(location = 2) out vec2 v_TexCoord;
 layout(location = 3) out vec4 v_TexRect;
 layout(location = 4) out vec2 v_BlendRange;
+layout(location = 5) out highp vec2 v_ScissorPosition;
 
 layout(std140, set = 1, binding = 0) uniform m_CursorTrailParameters
 {
@@ -21,6 +22,10 @@ void main(void)
     // Transform to position to masking space.
     vec3 maskingPos = g_ToMaskingSpace * vec3(m_Position, 1.0);
     v_MaskingPosition = maskingPos.xy / maskingPos.z;
+
+    // Transform from screen space to scissor space.
+    highp vec4 scissorPos = g_ToScissorSpace * vec4(m_Position, 1.0, 0.0);
+    v_ScissorPosition = scissorPos.xy / scissorPos.z;
 
     v_Colour = vec4(m_Colour.rgb, m_Colour.a * pow(clamp(m_Time - g_FadeClock, 0.0, 1.0), g_FadeExponent));
 
